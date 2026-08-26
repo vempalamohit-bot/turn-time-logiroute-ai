@@ -1,0 +1,12 @@
+/*
+ * App.css is intentionally an import manifest.
+ * The numbered files preserve the original CSS cascade order.
+ * Do not reorder imports without regression testing the UI.
+ */
+
+@import "./styles/01-foundation.css";
+@import "./styles/02-operations.css";
+@import "./styles/03-appointments.css";
+@import "./styles/04-intelligence.css";
+@import "./styles/05-workflows.css";
+@import "./styles/06-overrides-responsive.css";

@@ -1,0 +1,55 @@
+name: loct
+services:
+  db:
+    image: postgres:17-alpine
+    container_name: loct-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-loct_unified_ops}
+      POSTGRES_USER: ${POSTGRES_USER:-loct_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-loct_password}
+    ports: ["${POSTGRES_PORT:-5544}:5432"]
+    volumes: ["loct_postgres_data:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-loct_user} -d ${POSTGRES_DB:-loct_unified_ops}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+  api:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    container_name: loct-api
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-loct_user}:${POSTGRES_PASSWORD:-loct_password}@db:5432/${POSTGRES_DB:-loct_unified_ops}
+      APP_NAME: Logistics Operations Control Tower API
+      ENVIRONMENT: development
+      API_VERSION: 2.0.0
+      ALLOWED_ORIGINS: http://localhost:${WEB_PORT:-5185},http://127.0.0.1:${WEB_PORT:-5185}
+      COPILOT_NL_V2_ENABLED: ${COPILOT_NL_V2_ENABLED:-false}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+    ports: ["${API_PORT:-8105}:8105"]
+    depends_on:
+      db: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8105/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 90s
+  web:
+    build:
+      context: frontend
+      dockerfile: Dockerfile
+    container_name: loct-web
+    restart: unless-stopped
+    ports: ["${WEB_PORT:-5185}:8080"]
+    depends_on:
+      api: {condition: service_healthy}
+volumes:
+  loct_postgres_data:
+    name: loct_postgres_data
+networks:
+  default:
+    name: loct_network
