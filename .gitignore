@@ -1,69 +1,11 @@
-#############################################
-# Environment Variables
-#############################################
-
 .env
-backend/.env
-
-#############################################
-# Python
-#############################################
-
-backend/.venv/
-**/__pycache__/
-*.py[cod]
-*.pyo
-*.pyd
-
+__pycache__/
 .pytest_cache/
-.coverage
-htmlcov/
-
-#############################################
-# Node
-#############################################
-
-frontend/node_modules/
-frontend/dist/
-
-#############################################
-# VS Code / IDE
-#############################################
-
-.vscode/
-.idea/
-
-#############################################
-# Logs
-#############################################
-
-*.log
-logs/
-
-#############################################
-# ML Models
-#############################################
-
-ml/models/*.pkl
-ml/models/*.joblib
-ml/models/*.onnx
-
-#############################################
-# Operating System
-#############################################
-
-Thumbs.db
+*.py[cod]
+.venv/
+node_modules/
+# frontend/dist is intentionally committed so Docker startup does not require npm network access.
 .DS_Store
-# Local database backups
-*.dump
-
-# Local database backups
-*.dump
-*.backup
-*.sql.gz
-
-# Temporary refactor/patch artifacts
-apply_phase*.py
-split_app_css.py
-patch_files/
-*.warehouse_agent_backup
+coverage/
+*.log
+*.tsbuildinfo
