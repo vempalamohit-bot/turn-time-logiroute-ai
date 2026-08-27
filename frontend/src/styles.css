@@ -16,3 +16,449 @@ main{margin-left:238px;width:calc(100% - 238px);padding:27px 32px 45px;max-width
 @media(max-width:1200px){.mission-grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:760px){.mission-grid{grid-template-columns:1fr}.copilot-panel{inset:auto 8px 8px 74px;width:auto}}
 .filter-bar{display:grid;grid-template-columns:1.5fr repeat(5,1fr) auto auto;gap:7px;align-items:end;background:#fff;border:1px solid var(--line);border-radius:9px;padding:10px 12px;margin-bottom:12px}.filter-bar label{display:flex;flex-direction:column;gap:4px}.filter-bar small{font-size:7px;text-transform:uppercase;color:#7d899a;font-weight:800}.filter-bar input,.filter-bar select{height:31px;border:1px solid #dbe2ea;border-radius:6px;background:#fff;color:#415168;padding:0 8px;font-size:8px;min-width:0}.filter-bar button{height:31px;border:1px solid #dbe2ea;border-radius:6px;background:#fff;color:#617187;padding:0 9px;font-size:8px;display:flex;align-items:center;gap:5px}.filter-bar button.compare.active{background:#eaf2ff;color:var(--blue);border-color:#cddfff}.filter-bar button.clear{color:var(--red)}@media(max-width:1200px){.filter-bar{grid-template-columns:repeat(4,1fr)}}@media(max-width:760px){.filter-bar{grid-template-columns:repeat(2,1fr)}}
 .workspace-loading{margin:12px 14px;padding:10px;border:1px dashed #d8e0e9;border-radius:7px;font-size:8px;color:#7a8798}.workspace-tabs{margin:12px 14px;display:grid;grid-template-columns:1fr 1fr;gap:12px;border-top:1px solid var(--line);padding-top:12px}.workspace-tabs h3{font-size:8px;text-transform:uppercase;letter-spacing:.06em;color:#738196;margin:0 0 8px}.timeline-event{display:flex;gap:7px;padding:5px 0}.timeline-event>i{width:7px;height:7px;border-radius:50%;background:#b4bfca;margin-top:2px}.timeline-event.complete>i{background:var(--green)}.timeline-event.live>i{background:var(--blue);box-shadow:0 0 0 3px #246bfd20}.timeline-event span{display:flex;flex:1;justify-content:space-between}.timeline-event b{font-size:7.5px}.timeline-event small{font-size:7px;color:#8390a0}.risk-signal-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px}.risk-signal-grid span{padding:7px;background:#f7f9fb;border-radius:6px}.risk-signal-grid small,.risk-signal-grid b{display:block;font-size:7px}.risk-signal-grid b{font-size:9px;margin-top:3px}.impacted{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid #edf0f4}.impacted b,.impacted small{font-size:7.5px}.impacted small{color:#b46e14}@media(max-width:1200px){.workspace-tabs{grid-template-columns:1fr}}
+
+/* TTM parity additions intentionally inherit the existing Control Tower visual language. */
+.parity-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.parity-actions button,.parity-modal button{min-height:34px}.parity-overlay{z-index:80}.parity-modal{width:min(860px,92vw);max-height:90vh;overflow:auto;background:var(--panel,#fff);border-radius:18px;padding:20px;box-shadow:0 30px 80px rgba(15,23,42,.28)}.parity-modal>header{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:16px}.parity-modal>header h2{margin:3px 0 0}.parity-modal>header>button{border:0;background:transparent;font-size:24px}.parity-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.parity-form label,.parity-scenario-grid label{display:grid;gap:6px;font-size:12px;color:#64748b}.parity-form input,.parity-form select,.parity-form textarea,.parity-scenario-grid input{border:1px solid #dbe3ec;border-radius:9px;padding:9px;background:#fff;color:#0f172a}.parity-form .span-2{grid-column:1/-1}.parity-form textarea{min-height:90px;resize:vertical}.parity-modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}.parity-error{color:#b91c1c;background:#fef2f2;padding:10px;border-radius:8px}.parity-detail{border-top:1px solid #e5eaf0;margin-top:14px;padding-top:12px}.parity-section-toggle{width:100%;display:flex;justify-content:space-between;align-items:center;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:10px 12px}.parity-mini-kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:12px 0}.parity-mini-kpis span{border:1px solid #e5eaf0;border-radius:10px;padding:10px;background:#fbfdff}.parity-mini-kpis small{display:block;color:#64748b}.parity-mini-kpis b{display:block;margin-top:4px}.parity-two-col{display:grid;grid-template-columns:1fr 1fr;gap:14px}.parity-two-col section,.parity-whatif,.parity-analytics article{border:1px solid #e5eaf0;border-radius:12px;padding:12px;background:#fff}.parity-dl{display:grid;grid-template-columns:1fr 1fr;gap:7px}.parity-dl div{padding:7px;border-bottom:1px solid #eef2f6}.parity-dl dt{font-size:11px;color:#64748b}.parity-dl dd{margin:2px 0 0;font-weight:600}.parity-route{line-height:1.45}.parity-route span{color:#2563eb}.parity-item{display:grid;border-bottom:1px solid #eef2f6;padding:7px 0}.parity-item small,.parity-empty{color:#64748b}.parity-scenario-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.parity-scenario-grid .checkbox{display:flex;align-items:center;gap:7px}.parity-sim-result{display:flex;justify-content:space-between;margin-top:10px;background:#ecfdf5;border:1px solid #a7f3d0;border-radius:9px;padding:10px}.parity-history>div{display:flex;gap:9px;padding:7px 0}.parity-history i{width:8px;height:8px;border-radius:50%;background:#2563eb;margin-top:5px}.parity-history span{display:grid}.parity-history small{color:#64748b}.parity-lifecycle{margin-top:10px}.parity-analytics{margin-top:18px}.parity-analytics-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.health-score{font-size:28px;color:#0f766e;display:grid;text-align:right}.health-score small{font-size:10px;color:#64748b}.parity-three-col{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.parity-prediction{border-bottom:1px solid #eef2f6;padding:9px 0}.parity-prediction>div{display:flex;justify-content:space-between}.parity-prediction small{color:#64748b}.parity-prediction p{margin:5px 0}.parity-model{display:flex;justify-content:space-between;border-bottom:1px solid #eef2f6;padding:9px 0}.parity-model span{display:grid}.parity-model small{color:#64748b}.parity-model strong{color:#0f766e}@media(max-width:1100px){.parity-mini-kpis,.parity-three-col{grid-template-columns:repeat(2,minmax(0,1fr))}.parity-two-col{grid-template-columns:1fr}}@media(max-width:700px){.parity-form,.parity-scenario-grid,.parity-mini-kpis,.parity-three-col{grid-template-columns:1fr}}
+.parity-copilot{display:flex;gap:8px}.parity-copilot input{flex:1;border:1px solid #dbe3ec;border-radius:9px;padding:9px}.parity-copilot-answer{background:#eff6ff;border:1px solid #bfdbfe;border-radius:9px;padding:10px;line-height:1.45}.parity-inline-result{display:block;margin-top:8px;color:#0f766e;font-weight:700}
+
+
+/* ==========================================================================\n   CT visual-regression fix for additive TTM parity features\n   Functional code is unchanged. These rules intentionally scope to parity\n   components and existing CT cards only.\n   ========================================================================== */
+
+/* Keep the appointment queue dominant while giving the intelligence rail
+   enough width to breathe. The rail scrolls independently instead of making
+   the entire page thousands of pixels tall. */
+@media (min-width:1201px){
+  .split-page{grid-template-columns:minmax(0,1fr) 410px;gap:13px}
+  .detail-card{position:sticky;top:14px;max-height:calc(100vh - 28px);overflow:auto;scrollbar-width:thin}
+}
+
+/* CT button language for every additive parity action. */
+.parity-actions button,
+.parity-lifecycle,
+.parity-scenario-grid button,
+.parity-copilot button{
+  min-height:30px;
+  height:30px;
+  border:1px solid #d8e2eb;
+  border-radius:6px;
+  background:#fff;
+  color:#53657b;
+  padding:0 10px;
+  font-size:8px;
+  font-weight:700;
+  line-height:1;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  box-shadow:none;
+}
+.parity-actions button:hover,
+.parity-lifecycle:hover,
+.parity-scenario-grid button:hover,
+.parity-copilot button:hover{background:#f7faff;border-color:#cbd9e7;color:#264b74}
+.parity-actions button.primary,
+.parity-scenario-grid button.primary,
+.parity-copilot button.primary{background:var(--blue)!important;color:#fff!important;border-color:var(--blue)!important;box-shadow:0 4px 12px #246bfd26}
+.parity-actions button:disabled,.parity-lifecycle:disabled{opacity:.55;cursor:not-allowed}
+
+/* Appointment header actions must fit on one compact CT row. */
+.detail-head{gap:10px;align-items:flex-start}
+.detail-head>.parity-actions{justify-content:flex-end;gap:5px;max-width:190px}
+.detail-head>.parity-actions .badge{margin-bottom:2px!important}
+
+/* The parity detail rail is intentionally single-column inside the CT side
+   panel. Two-column TTM cards were the cause of the narrow, broken layout. */
+.detail-card .parity-detail{margin:12px 14px 0;padding-top:10px}
+.detail-card .parity-section-toggle{min-height:34px;padding:8px 10px;border-radius:8px;font-size:9px;text-align:left;color:#2b3a4d}
+.detail-card .parity-section-toggle span{font-size:9px;font-weight:700}
+.detail-card .parity-section-toggle b{font-size:8px;white-space:nowrap}
+.detail-card .parity-mini-kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:9px 0}
+.detail-card .parity-mini-kpis span{padding:8px;border-radius:7px}
+.detail-card .parity-mini-kpis small{font-size:7px;line-height:1.25}
+.detail-card .parity-mini-kpis b{font-size:11px;margin-top:3px}
+.detail-card .parity-two-col{grid-template-columns:1fr;gap:8px}
+.detail-card .parity-two-col section,
+.detail-card .parity-whatif{padding:10px;border-radius:8px}
+.detail-card .parity-two-col h3,
+.detail-card .parity-whatif h3,
+.detail-card .parity-history+h3{font-size:10px;margin:2px 0 8px;color:#20324a}
+.detail-card .parity-two-col p,
+.detail-card .parity-route,
+.detail-card .parity-empty{font-size:8px;line-height:1.45}
+.detail-card .parity-dl{grid-template-columns:1fr 1fr;gap:0}
+.detail-card .parity-dl div{padding:7px 5px}
+.detail-card .parity-dl dt{font-size:7px}
+.detail-card .parity-dl dd{font-size:8px;line-height:1.35}
+.detail-card .parity-item{padding:6px 0;font-size:8px}
+.detail-card .parity-item small{font-size:7px}
+.detail-card .parity-scenario-grid{grid-template-columns:1fr 1fr;gap:6px}
+.detail-card .parity-scenario-grid label{gap:4px;font-size:7px}
+.detail-card .parity-scenario-grid input{height:30px;padding:0 7px;border-radius:6px;font-size:8px;min-width:0}
+.detail-card .parity-scenario-grid .checkbox{min-height:30px;font-size:7px}
+.detail-card .parity-sim-result{font-size:8px;padding:8px;border-radius:7px;gap:8px}
+.detail-card .parity-copilot{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px}
+.detail-card .parity-copilot input{height:30px;min-width:0;padding:0 8px;border-radius:6px;font-size:8px}
+.detail-card .parity-copilot-answer{font-size:8px;padding:8px;border-radius:7px}
+.detail-card .parity-history>div{padding:5px 0;font-size:8px}
+.detail-card .parity-history b{font-size:8px}
+.detail-card .parity-history small{font-size:7px}
+.detail-card .parity-lifecycle{margin:8px 0 12px}
+
+/* Appointment queue controls. */
+.page-toolbar label{font-size:8px;color:#6f7e90;display:flex;align-items:center;gap:5px}
+.page-toolbar select{height:27px;border:1px solid var(--line);border-radius:6px;background:#fff;color:#526277;padding:0 5px;font-size:8px}
+.table-page .title-action>.parity-actions{gap:6px}
+.table-page .title-action>.parity-actions>.primary{height:31px;min-height:31px;font-size:8px;padding:0 11px}
+
+/* Recommendation parity metrics should look like CT impact metrics, not
+   large standalone form cards. */
+.rec-card .parity-mini-kpis{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:9px 0 11px}
+.rec-card .parity-mini-kpis span{padding:7px 6px;border-radius:7px;min-width:0}
+.rec-card .parity-mini-kpis small{font-size:6.5px;line-height:1.2}
+.rec-card .parity-mini-kpis b{font-size:9px;margin-top:3px;overflow-wrap:anywhere}
+.rec-card .rec-actions button{height:30px;min-height:30px;font-size:8px}
+
+/* Mission actions live inside the existing mission card rather than falling
+   back to native browser buttons. */
+.mission-card .parity-actions{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}
+.mission-card .parity-actions button{width:100%;margin:0}
+.mission-card .parity-actions button.primary{grid-column:1/-1}
+.mission-card .parity-inline-result{font-size:7.5px;margin:7px 0 0;padding:6px 8px;background:#eef9f4;border-radius:6px}
+
+/* Alert action group stays compact and aligned with the CT exception card. */
+.alert-card>.parity-actions,
+.alert-card>div:last-child .parity-actions{justify-content:flex-end;gap:5px;flex-wrap:nowrap}
+.alert-card .parity-actions button{height:29px;min-height:29px;padding:0 9px;font-size:8px;white-space:nowrap}
+.alert-card .parity-inline-result{font-size:7px;text-align:right;margin-top:5px}
+
+/* Compact the additive Analytics intelligence so it matches the original
+   dashboard density and typography. */
+.parity-analytics{margin-top:13px}
+.parity-analytics-head{margin-bottom:8px;padding:0 2px}
+.parity-analytics-head>div>small{font-size:7px;letter-spacing:.09em;font-weight:800;color:#738196}
+.parity-analytics-head h2{font-size:15px;margin:4px 0 0;letter-spacing:-.02em}
+.health-score{font-size:22px;line-height:1;color:#0f766e}
+.health-score small{font-size:7px;margin-top:4px}
+.parity-analytics>.parity-mini-kpis{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:8px 0 12px}
+.parity-analytics>.parity-mini-kpis span{padding:9px 10px;border-radius:8px}
+.parity-analytics>.parity-mini-kpis small{font-size:7px}
+.parity-analytics>.parity-mini-kpis b{font-size:12px;margin-top:4px}
+.parity-three-col{gap:10px}
+.parity-analytics article{padding:12px;border-radius:9px}
+.parity-analytics article h3{font-size:11px;margin:0 0 8px;color:#20324a}
+.parity-analytics article h3:not(:first-child){margin-top:14px}
+.parity-analytics article p{font-size:8px;line-height:1.45;color:#58687c;margin:5px 0}
+.parity-prediction{padding:8px 0}
+.parity-prediction>div{gap:8px;align-items:flex-start}
+.parity-prediction b{font-size:9px}
+.parity-prediction strong{font-size:11px}
+.parity-prediction small{font-size:7px;line-height:1.35}
+.parity-prediction p{font-size:8px!important;margin:4px 0!important}
+.parity-model{padding:7px 0;gap:8px}
+.parity-model b{font-size:9px}
+.parity-model small{font-size:7px;margin-top:2px}
+.parity-model strong{font-size:10px;white-space:nowrap}
+
+/* Modal forms should also use the compact CT scale. */
+.parity-modal{border-radius:12px;padding:17px}
+.parity-modal>header{margin-bottom:12px}
+.parity-modal>header small{font-size:7px;letter-spacing:.08em;color:#738196}
+.parity-modal>header h2{font-size:17px}
+.parity-form{gap:9px}
+.parity-form label{font-size:8px;gap:4px}
+.parity-form input,.parity-form select,.parity-form textarea{font-size:9px;border-radius:6px;padding:8px}
+.parity-modal-actions button{height:31px;min-height:31px;border:1px solid #d8e2eb;border-radius:6px;background:#fff;color:#53657b;padding:0 11px;font-size:8px;font-weight:700}
+
+@media(max-width:1200px){
+  .detail-card{position:static;max-height:none;overflow:visible}
+  .detail-card .parity-mini-kpis{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .detail-card .parity-two-col{grid-template-columns:1fr 1fr}
+}
+@media(max-width:760px){
+  .detail-card .parity-mini-kpis,.detail-card .parity-two-col,.detail-card .parity-scenario-grid{grid-template-columns:1fr}
+  .rec-card .parity-mini-kpis,.parity-analytics>.parity-mini-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .mission-card .parity-actions{grid-template-columns:1fr}
+  .mission-card .parity-actions button.primary{grid-column:auto}
+  .alert-card>div:last-child .parity-actions{flex-wrap:wrap;justify-content:flex-start}
+}
+
+
+/* ==========================================================================
+   Responsive Control Tower system
+   Keeps the CT design language while preventing clipping/overflow across
+   desktop, laptop, tablet and mobile widths.
+   ========================================================================== */
+html,body,#root{width:100%;max-width:100%;overflow-x:hidden}
+.shell,.shell main,main,.panel,.table-page,.split-page,.grid,.analytics-grid,.recommend-grid,.mission-grid,.dock-grid,.route-page{min-width:0}
+main{max-width:none}
+header,.actions,.title,.page-toolbar,.filter-bar,.route-toolbar{min-width:0}
+.actions{flex-wrap:wrap;justify-content:flex-end}
+.actions>*{flex:0 0 auto}
+.title{flex-wrap:wrap}
+.title>div{min-width:0;flex:1 1 220px}
+.title-action{min-width:0;max-width:100%}
+.title-action>.parity-actions{flex-wrap:wrap;justify-content:flex-end}
+.page-toolbar{gap:9px;flex-wrap:wrap}
+.page-toolbar>*{min-width:0}
+.filters{min-width:0}
+
+/* Tables own their horizontal overflow. The page itself never does. */
+.table-scroll{width:100%;max-width:100%;overflow-x:auto;overflow-y:hidden;overscroll-behavior-inline:contain;-webkit-overflow-scrolling:touch;scrollbar-gutter:stable;border-top:1px solid #edf0f4}
+.table-scroll table{width:100%;min-width:760px;margin:0}
+.split-page .table-scroll table{min-width:1180px}
+.table-scroll th,.table-scroll td{white-space:nowrap}
+.table-scroll td:nth-child(3),.table-scroll td:nth-child(4){white-space:normal;min-width:105px}
+.table-scroll::-webkit-scrollbar{height:9px}
+.table-scroll::-webkit-scrollbar-track{background:#f4f7fa}
+.table-scroll::-webkit-scrollbar-thumb{background:#c7d3df;border-radius:10px;border:2px solid #f4f7fa}
+.table-scroll{scrollbar-color:#c7d3df #f4f7fa;scrollbar-width:thin}
+
+/* Keep appointment identity visible while horizontally scrolling wide queues. */
+.split-page .table-scroll th:first-child,
+.split-page .table-scroll td:first-child{position:sticky;left:0;z-index:2;background:#fff;box-shadow:8px 0 12px -12px #1b355466}
+.split-page .table-scroll th:first-child{z-index:3;background:#f8fafc}
+.split-page .table-scroll tr.selected-row td:first-child{background:#f3f8ff}
+
+/* Desktop/laptop: once there is not enough room for 13 queue columns plus a
+   details rail, stack the details below the queue instead of squeezing both. */
+@media(max-width:1500px){
+  main{padding-left:24px;padding-right:24px}
+  .split-page{grid-template-columns:minmax(0,1fr)}
+  .detail-card{position:static!important;max-height:none!important;overflow:visible!important}
+  .detail-card .parity-mini-kpis{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .detail-card .parity-two-col{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .detail-card .parity-scenario-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .recommend-grid,.mission-grid,.dock-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .parity-three-col{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .parity-three-col>article:last-child{grid-column:1/-1}
+}
+
+@media(max-width:1280px){
+  main{padding:24px 20px 40px}
+  header{gap:14px;align-items:flex-start;flex-wrap:wrap}
+  header>div:first-child{flex:1 1 320px}
+  .actions{flex:1 1 420px}
+  .kpis{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .grid{grid-template-columns:minmax(0,1fr)}
+  .filter-bar{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .filter-bar label,.filter-bar button{min-width:0}
+  .route-page{grid-template-columns:minmax(0,1fr)}
+  .route-detail{order:-1}
+}
+
+@media(max-width:1050px){
+  .actions{justify-content:flex-start}
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .analytics-grid{grid-template-columns:minmax(0,1fr)}
+  .wide{grid-column:auto}
+  .parity-analytics>.parity-mini-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .detail-card .parity-scenario-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .alert-card{grid-template-columns:34px minmax(0,1fr)}
+  .alert-card>.parity-actions,.alert-card>div:last-child .parity-actions{grid-column:2;justify-content:flex-start;flex-wrap:wrap}
+  .copilot-panel{max-width:calc(100vw - 280px)}
+}
+
+@media(max-width:900px){
+  .recommend-grid,.mission-grid,.dock-grid,.parity-three-col{grid-template-columns:minmax(0,1fr)}
+  .parity-three-col>article:last-child{grid-column:auto}
+  .detail-card .parity-two-col{grid-template-columns:minmax(0,1fr)}
+  .filter-bar{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .route-summary{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .table-page .title-action{width:100%;margin-left:0}
+  .table-page .title-action>.parity-actions{justify-content:flex-start}
+  .table-page .title-action>.parity-actions>.filters{flex:1 1 100%}
+  .page-toolbar{align-items:flex-start}
+}
+
+@media(max-width:760px){
+  main,.shell main{min-width:0}
+  header{margin-bottom:16px}
+  .actions{width:100%;gap:6px}
+  .actions .primary,.actions .bell{display:flex!important}
+  .kpis{grid-template-columns:minmax(0,1fr)}
+  .filter-bar{grid-template-columns:minmax(0,1fr)}
+  .filter-bar button{justify-content:center}
+  .split-page .table-scroll table{min-width:1040px}
+  .detail-card .parity-mini-kpis,.parity-analytics>.parity-mini-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .detail-card .parity-scenario-grid{grid-template-columns:minmax(0,1fr)}
+  .detail-head{flex-direction:column}
+  .detail-head>.parity-actions{max-width:none;width:100%;justify-content:flex-start}
+  .rec-card .parity-mini-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .rec-actions{grid-template-columns:minmax(0,1fr)}
+  .mission-card .parity-actions{grid-template-columns:minmax(0,1fr)}
+  .alert-card{grid-template-columns:30px minmax(0,1fr)}
+  .geo-map{height:min(360px,55vh)}
+  .copilot-panel{inset:auto 8px 8px 74px;width:auto;max-width:none;max-height:78vh}
+  .brief,.parity-modal{width:min(100%,calc(100vw - 28px));max-height:88vh;overflow:auto}
+}
+
+@media(max-width:520px){
+  main,.shell main{padding:16px 10px 30px}
+  header h1{font-size:19px}
+  header p{font-size:9px;line-height:1.45}
+  .actions{display:grid;grid-template-columns:40px minmax(0,1fr);width:100%}
+  .actions .bell{width:40px}
+  .actions .primary{width:100%}
+  .kpi{height:auto;min-height:112px}
+  .page-toolbar{display:grid;grid-template-columns:minmax(0,1fr) auto;width:100%}
+  .page-toolbar>.filters{grid-column:1/-1}
+  .filters button{flex:1 1 auto}
+  .detail-card .parity-mini-kpis,.parity-analytics>.parity-mini-kpis,.rec-card .parity-mini-kpis{grid-template-columns:minmax(0,1fr)}
+  .parity-analytics-head{align-items:flex-start;gap:8px}
+  .parity-analytics-head h2{font-size:14px}
+  .route-summary{grid-template-columns:minmax(0,1fr)}
+  .alert-card>.parity-actions,.alert-card>div:last-child .parity-actions{grid-column:1/-1}
+  .floating-result{left:10px;right:10px;bottom:10px}
+}
+
+
+/* ==========================================================================
+   APPOINTMENTS DESKTOP MASTER/DETAIL LAYOUT
+   Keeps Appointment Details to the RIGHT of the Appointment Queue.
+   The queue owns horizontal overflow; the details rail owns vertical overflow.
+   ========================================================================== */
+
+@media (min-width: 1101px) {
+  .split-page {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) 380px !important;
+    gap: 14px !important;
+    align-items: start !important;
+  }
+
+  .split-page > .table-page {
+    min-width: 0 !important;
+    width: 100% !important;
+    overflow: hidden !important;
+  }
+
+  .split-page > .detail-card {
+    display: block !important;
+    position: sticky !important;
+    top: 16px !important;
+    width: 380px !important;
+    min-width: 380px !important;
+    max-width: 380px !important;
+    height: clamp(560px, calc(100vh - 210px), 720px) !important;
+    max-height: none !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    scrollbar-width: thin;
+    scrollbar-color: #c7d3df transparent;
+  }
+
+  .split-page > .detail-card::-webkit-scrollbar {
+    width: 7px;
+  }
+
+  .split-page > .detail-card::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .split-page > .detail-card::-webkit-scrollbar-thumb {
+    background: #c7d3df;
+    border-radius: 10px;
+  }
+
+  /* The table remains readable instead of squeezing 13 columns. */
+  .split-page .table-scroll {
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+  }
+
+  .split-page .table-scroll table {
+    width: max-content !important;
+    min-width: 1120px !important;
+    table-layout: auto !important;
+  }
+
+  .split-page .table-scroll th,
+  .split-page .table-scroll td {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+
+  .split-page .table-scroll th:first-child,
+  .split-page .table-scroll td:first-child {
+    min-width: 118px;
+  }
+
+  .split-page .table-scroll th:nth-child(2),
+  .split-page .table-scroll td:nth-child(2) {
+    min-width: 78px;
+  }
+
+  .split-page .table-scroll th:nth-child(3),
+  .split-page .table-scroll td:nth-child(3) {
+    min-width: 112px;
+  }
+
+  .split-page .table-scroll th:nth-child(4),
+  .split-page .table-scroll td:nth-child(4) {
+    min-width: 128px;
+  }
+
+  /* Keep the queue controls on one compact toolbar at desktop widths. */
+  .split-page .title {
+    align-items: center;
+  }
+
+  .split-page .title-action {
+    margin-left: auto;
+    min-width: 0;
+  }
+
+  .split-page .title-action .parity-actions {
+    justify-content: flex-end;
+    flex-wrap: nowrap;
+  }
+
+  .split-page .page-toolbar {
+    min-width: 0;
+  }
+
+  /* Compact detail-rail density matching the CT mockup. */
+  .detail-card .detail-head {
+    position: relative;
+  }
+
+  .detail-card .detail-head .parity-actions {
+    justify-content: flex-end;
+  }
+
+  .detail-card .workspace-tabs {
+    grid-template-columns: 1fr 1fr !important;
+    gap: 9px !important;
+  }
+
+  .detail-card .parity-mini-kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  .detail-card .parity-two-col {
+    grid-template-columns: 1fr !important;
+  }
+
+  .detail-card .parity-scenario-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
+/* Only collapse master/detail when the usable workspace is actually narrow. */
+@media (max-width: 1100px) {
+  .split-page {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  .split-page > .detail-card {
+    position: static !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+}

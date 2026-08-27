@@ -1,0 +1,353 @@
+/* ================================================================
+   LOGIROUTE REAL MAP
+   Leaflet base geometry comes from leaflet/dist/leaflet.css.
+   Only Control Tower visual overrides belong here.
+================================================================ */
+
+.logiroute-real-map {
+    position: relative;
+    width: 100%;
+    min-width: 0;
+    height: 520px;
+    overflow: hidden;
+    background: #eaf1f6;
+}
+
+.logiroute-leaflet-map {
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 520px;
+    z-index: 1;
+    font-family: inherit;
+}
+
+/*
+ * Protect Leaflet tiles from generic application rules such as:
+ *
+ * img {
+ *   width: 100%;
+ *   max-width: 100%;
+ * }
+ *
+ * Do NOT manually position panes or assign tile width/height here.
+ * Leaflet's own CSS handles that geometry.
+ */
+.logiroute-leaflet-map .leaflet-tile {
+    max-width: none !important;
+    max-height: none !important;
+}
+
+.logiroute-leaflet-map img {
+    max-width: none !important;
+}
+
+/* Zoom control */
+.logiroute-leaflet-map
+.leaflet-control-zoom {
+    border: 1px solid #d7e2ec;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow:
+        0 5px 15px
+        rgba(15, 42, 67, .13);
+}
+
+.logiroute-leaflet-map
+.leaflet-control-zoom a {
+    width: 38px;
+    height: 38px;
+    line-height: 38px;
+    color: #102a43;
+    background: #fff;
+    font-size: 20px;
+}
+
+.logiroute-leaflet-map
+.leaflet-control-zoom a:hover {
+    background: #f3f7fb;
+}
+
+/* Truck marker */
+.loct-truck-icon-shell {
+    background: transparent !important;
+    border: 0 !important;
+}
+
+.loct-map-truck {
+    position: relative;
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+}
+
+.loct-map-truck-body {
+    position: relative;
+    z-index: 2;
+
+    width: 34px;
+    height: 34px;
+
+    display: grid;
+    place-items: center;
+
+    border: 3px solid #fff;
+    border-radius: 50%;
+
+    background:
+        var(--truck-color);
+
+    box-shadow:
+        0 4px 10px
+            rgba(15, 23, 42, .28),
+        0 0 0 1px
+            rgba(15, 23, 42, .08);
+
+    transition:
+        transform .16s ease,
+        box-shadow .16s ease;
+}
+
+.loct-map-truck-body svg {
+    width: 22px;
+    height: 18px;
+    overflow: visible;
+}
+
+.loct-map-truck:hover
+.loct-map-truck-body,
+.loct-map-truck.is-selected
+.loct-map-truck-body {
+    transform: scale(1.14);
+}
+
+.loct-map-truck.is-selected
+.loct-map-truck-body {
+    box-shadow:
+        0 5px 14px
+            rgba(37, 99, 235, .32),
+        0 0 0 4px
+            rgba(96, 165, 250, .30);
+}
+
+.loct-map-truck-pulse {
+    position: absolute;
+    inset: 0;
+
+    border-radius: 50%;
+
+    background:
+        rgba(37, 99, 235, .20);
+
+    animation:
+        loct-map-pulse
+        1.8s
+        ease-out
+        infinite;
+}
+
+@keyframes loct-map-pulse {
+    0% {
+        transform: scale(.65);
+        opacity: .85;
+    }
+
+    100% {
+        transform: scale(1.7);
+        opacity: 0;
+    }
+}
+
+/* Tooltip */
+.loct-map-tooltip {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+
+    min-width: 190px;
+}
+
+.loct-map-tooltip strong {
+    color: #102a43;
+}
+
+.loct-map-tooltip span {
+    color: #486581;
+    font-size: 11px;
+}
+
+/* Popup */
+.loct-map-popup {
+    min-width: 210px;
+    color: #102a43;
+}
+
+.loct-map-popup > small {
+    display: block;
+    margin: 2px 0 9px;
+    color: #829ab1;
+}
+
+.loct-map-popup dl {
+    margin: 0;
+}
+
+.loct-map-popup dl div {
+    display: grid;
+    grid-template-columns:
+        76px 1fr;
+    gap: 8px;
+
+    padding: 5px 0;
+
+    border-top:
+        1px solid #eef2f6;
+}
+
+.loct-map-popup dt {
+    color: #829ab1;
+    font-size: 10px;
+}
+
+.loct-map-popup dd {
+    margin: 0;
+
+    text-align: right;
+
+    color: #243b53;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+/* Live status overlay */
+.logiroute-map-status {
+    position: absolute;
+    z-index: 500;
+    left: 14px;
+    bottom: 14px;
+
+    display: flex;
+    align-items: center;
+    gap: 7px;
+
+    padding: 8px 11px;
+
+    border:
+        1px solid
+        rgba(255,255,255,.72);
+
+    border-radius: 9px;
+
+    background:
+        rgba(15,42,67,.90);
+
+    color: #fff;
+
+    backdrop-filter: blur(7px);
+
+    box-shadow:
+        0 5px 16px
+        rgba(15,42,67,.15);
+}
+
+.logiroute-map-status strong {
+    font-size: 9px;
+    letter-spacing: .06em;
+}
+
+.logiroute-map-status small {
+    color:
+        rgba(255,255,255,.72);
+
+    font-size: 9px;
+}
+
+.logiroute-map-live-dot {
+    width: 7px;
+    height: 7px;
+
+    border-radius: 50%;
+
+    background: #34d399;
+
+    box-shadow:
+        0 0 0 4px
+        rgba(52,211,153,.16);
+}
+
+.logiroute-map-help {
+    position: absolute;
+    z-index: 500;
+    right: 14px;
+    bottom: 14px;
+
+    padding: 7px 10px;
+
+    border:
+        1px solid
+        rgba(215,226,236,.9);
+
+    border-radius: 8px;
+
+    background:
+        rgba(255,255,255,.92);
+
+    color: #627d98;
+    font-size: 9px;
+
+    box-shadow:
+        0 3px 10px
+        rgba(15,42,67,.09);
+
+    backdrop-filter: blur(5px);
+}
+
+/* Leaflet attribution */
+.logiroute-leaflet-map
+.leaflet-control-attribution {
+    font-size: 9px;
+}
+
+/* Responsive */
+@media (max-width: 1100px) {
+    .logiroute-real-map {
+        height: 460px;
+    }
+
+    .logiroute-leaflet-map {
+        min-height: 460px;
+    }
+}
+
+@media (max-width: 720px) {
+    .logiroute-real-map {
+        height: 400px;
+    }
+
+    .logiroute-leaflet-map {
+        min-height: 400px;
+    }
+
+    .logiroute-map-help {
+        display: none;
+    }
+
+    .logiroute-map-status {
+        right: 14px;
+        flex-wrap: wrap;
+    }
+}
+
+@media (
+    prefers-reduced-motion:
+    reduce
+) {
+    .loct-map-truck-pulse {
+        animation: none;
+    }
+
+    .loct-map-truck-body {
+        transition: none;
+    }
+}
