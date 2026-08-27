@@ -12,6 +12,8 @@ from .models import ActivityLog, Alert, Appointment, Carrier, Dock, Facility, Lo
 from .schemas import (CopilotRequest, DashboardSummary, DecisionRequest, WhatIfRequest, AppointmentCreateRequest, AppointmentEditRequest, AppointmentRescheduleRequest, LifecycleRequest, MissionExecutionRequest)
 from .services import summary, what_if
 from .live_demo import live_demo_loop
+from .recommendation_engine import ensure_recommendations_for_facility, ensure_recommendations_for_appointment
+from .logiroute_intelligence import router as logiroute_intelligence_router
 
 settings=get_settings()
 
@@ -24,6 +26,7 @@ async def lifespan(app:FastAPI):
         task.cancel()
 
 app=FastAPI(title=settings.app_name,version="1.0.0",docs_url="/docs",lifespan=lifespan)
+app.include_router(logiroute_intelligence_router)
 
 def ensure_ttm_parity_schema():
     statements=[
@@ -112,7 +115,7 @@ def activity(db:Session=Depends(get_db)):return db.execute(select(ActivityLog).o
 def appointment_workspace(appointment_id:str,db:Session=Depends(get_db)):
     a=db.get(Appointment,appointment_id)
     if not a:raise HTTPException(404,"Appointment not found")
-    l=db.get(Load,a.load_id); route=db.execute(select(RouteTelemetry).where(RouteTelemetry.load_id==a.load_id).order_by(RouteTelemetry.recorded_at.desc())).scalars().first(); recs=db.execute(select(Recommendation).where(Recommendation.appointment_id==appointment_id)).scalars().all()
+    l=db.get(Load,a.load_id); route=db.execute(select(RouteTelemetry).where(RouteTelemetry.load_id==a.load_id).order_by(RouteTelemetry.recorded_at.desc())).scalars().first(); ensure_recommendations_for_appointment(db,a,commit=True); recs=db.execute(select(Recommendation).where(Recommendation.appointment_id==appointment_id)).scalars().all()
     base=a.scheduled_time
     events=[{"label":"Appointment scheduled","time":base,"status":"complete"},{"label":"Live route ETA updated","time":a.estimated_arrival,"status":"live"},{"label":"Gate check-in","time":a.actual_arrival,"status":"complete" if a.actual_arrival else "pending"},{"label":"Dock assignment","time":base,"status":"complete" if a.dock_id else "pending"},{"label":"Load / unload start","time":None,"status":"pending"},{"label":"Load / unload end","time":None,"status":"pending"},{"label":"Dispatch / departure","time":None,"status":"pending"}]
     impacted=db.execute(select(Appointment).where(Appointment.facility_id==a.facility_id,Appointment.scheduled_time>a.scheduled_time).order_by(Appointment.scheduled_time).limit(3)).scalars().all()
@@ -158,6 +161,7 @@ def acknowledge(alert_id:str,db:Session=Depends(get_db)):
     alert.acknowledged=True;db.add(ActivityLog(entity_type="alert",entity_id=alert_id,action="acknowledged",details={}));db.commit();return {"message":"Alert acknowledged"}
 @app.get("/api/v1/recommendations")
 def recommendations(status:str|None=None,facility_id:str="FAC001",db:Session=Depends(get_db)):
+    ensure_recommendations_for_facility(db,facility_id,commit=True)
     q=select(Recommendation).join(Appointment,Recommendation.appointment_id==Appointment.appointment_id).where(Appointment.facility_id==facility_id).order_by(Recommendation.confidence.desc())
     if status:q=q.where(Recommendation.status==status)
     return db.execute(q).scalars().all()

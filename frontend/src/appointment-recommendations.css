@@ -1,0 +1,356 @@
+/* ================================================================
+   TTM RECOMMENDATIONS INSIDE APPOINTMENT DRAWER
+================================================================ */
+
+.appt-recommendations-panel {
+    margin-top: 12px;
+    padding: 14px;
+    border: 1px solid #dce6ef;
+    border-radius: 9px;
+    background: #fff;
+}
+
+.appt-recommendations-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+}
+
+.appt-recommendations-header > div {
+    min-width: 0;
+}
+
+.appt-recommendations-header small {
+    color: #1769aa;
+    font-size: 7px;
+    font-weight: 800;
+    letter-spacing: .08em;
+}
+
+.appt-recommendations-header h3 {
+    margin: 3px 0 3px;
+    color: #1c2c42;
+    font-size: 13px;
+}
+
+.appt-recommendations-header p {
+    margin: 0;
+    max-width: 680px;
+    color: #758397;
+    font-size: 9px;
+    line-height: 1.45;
+}
+
+.appt-rec-count {
+    min-width: 78px;
+    padding: 8px 10px;
+    border: 1px solid #d8e5ef;
+    border-radius: 8px;
+    text-align: center;
+    background: #f7fbfe;
+}
+
+.appt-rec-count b,
+.appt-rec-count small {
+    display: block;
+}
+
+.appt-rec-count b {
+    color: #1769aa;
+    font-size: 17px;
+}
+
+.appt-rec-count small {
+    color: #829ab1;
+    font-size: 7px;
+}
+
+.appt-rec-summary {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 7px;
+    margin-top: 12px;
+}
+
+.appt-rec-summary > span,
+.appt-rec-impact-grid > span {
+    min-width: 0;
+    padding: 8px;
+    border: 1px solid #e5ecf2;
+    border-radius: 7px;
+    background: #fafcfe;
+}
+
+.appt-rec-summary small,
+.appt-rec-summary b,
+.appt-rec-impact-grid small,
+.appt-rec-impact-grid b {
+    display: block;
+}
+
+.appt-rec-summary small,
+.appt-rec-impact-grid small {
+    color: #829ab1;
+    font-size: 7px;
+    text-transform: uppercase;
+}
+
+.appt-rec-summary b,
+.appt-rec-impact-grid b {
+    margin-top: 3px;
+    color: #243b53;
+    font-size: 11px;
+}
+
+.appt-rec-list {
+    display: grid;
+    gap: 9px;
+    margin-top: 10px;
+}
+
+.appt-rec-card {
+    overflow: hidden;
+    border: 1px solid #dce6ef;
+    border-left: 4px solid #c7d4df;
+    border-radius: 8px;
+    padding: 11px;
+    background: #fff;
+}
+
+.appt-rec-card.accepted {
+    border-left-color: #22a06b;
+    background: #fbfffd;
+}
+
+.appt-rec-card.rejected {
+    border-left-color: #d64545;
+    background: #fffdfd;
+}
+
+.appt-rec-card.pending {
+    border-left-color: #e3a008;
+}
+
+.appt-rec-card > header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 14px;
+}
+
+.appt-rec-card-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-bottom: 5px;
+}
+
+.appt-rec-action-type,
+.appt-rec-status {
+    display: inline-flex;
+    align-items: center;
+    min-height: 19px;
+    padding: 2px 6px;
+    border-radius: 999px;
+    font-size: 7px;
+    font-weight: 800;
+}
+
+.appt-rec-action-type {
+    background: #edf5fb;
+    color: #1769aa;
+}
+
+.appt-rec-status.pending {
+    background: #fff6df;
+    color: #9a6700;
+}
+
+.appt-rec-status.accepted {
+    background: #e8f8ef;
+    color: #16784d;
+}
+
+.appt-rec-status.rejected {
+    background: #fdecec;
+    color: #b42323;
+}
+
+.appt-rec-card h4 {
+    margin: 0;
+    color: #243b53;
+    font-size: 12px;
+}
+
+.appt-rec-confidence {
+    flex: 0 0 auto;
+    min-width: 68px;
+    text-align: right;
+}
+
+.appt-rec-confidence small,
+.appt-rec-confidence b {
+    display: block;
+}
+
+.appt-rec-confidence small {
+    color: #829ab1;
+    font-size: 7px;
+}
+
+.appt-rec-confidence b {
+    margin-top: 2px;
+    color: #1769aa;
+    font-size: 15px;
+}
+
+.appt-rec-rationale {
+    margin: 8px 0;
+    color: #627d98;
+    font-size: 9px;
+    line-height: 1.5;
+}
+
+.appt-rec-impact-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+}
+
+.appt-rec-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 9px;
+}
+
+.appt-rec-actions button {
+    border: 1px solid #cbd9e6;
+    border-radius: 6px;
+    padding: 6px 9px;
+    background: #fff;
+    color: #486581;
+    font-size: 8px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.appt-rec-actions button:disabled {
+    opacity: .55;
+    cursor: default;
+}
+
+.appt-rec-actions .appt-rec-accept {
+    border-color: #8dc9aa;
+    background: #f1fbf5;
+    color: #16784d;
+}
+
+.appt-rec-actions .appt-rec-reject {
+    border-color: #efb6b6;
+    color: #b42323;
+}
+
+.appt-rec-actions .appt-rec-simulate {
+    margin-left: auto;
+    border-color: #9bc9ee;
+    background: #f3f9ff;
+    color: #1769aa;
+}
+
+.appt-rec-simulation {
+    display: grid;
+    grid-template-columns: minmax(150px, 1fr) auto auto;
+    align-items: center;
+    gap: 10px;
+    margin-top: 9px;
+    padding: 9px 10px;
+    border: 1px solid #b8d9ef;
+    border-radius: 7px;
+    background: #f5faff;
+}
+
+.appt-rec-simulation small,
+.appt-rec-simulation b {
+    display: block;
+}
+
+.appt-rec-simulation small {
+    color: #1769aa;
+    font-size: 7px;
+    font-weight: 800;
+}
+
+.appt-rec-simulation b {
+    margin-top: 2px;
+    color: #243b53;
+    font-size: 11px;
+}
+
+.appt-rec-simulation > span {
+    color: #486581;
+    font-size: 9px;
+    white-space: nowrap;
+}
+
+.appt-rec-simulation p {
+    grid-column: 1 / -1;
+    margin: 0;
+    color: #627d98;
+    font-size: 8px;
+}
+
+.appt-rec-empty {
+    margin-top: 10px;
+    padding: 11px;
+    border: 1px dashed #cdd9e4;
+    border-radius: 7px;
+    background: #fafcfe;
+}
+
+.appt-rec-empty b {
+    color: #486581;
+    font-size: 10px;
+}
+
+.appt-rec-empty p {
+    margin: 3px 0 0;
+    color: #829ab1;
+    font-size: 8px;
+}
+
+@media (max-width: 900px) {
+    .appt-rec-summary,
+    .appt-rec-impact-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .appt-rec-simulation {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .appt-rec-simulation > div {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 620px) {
+    .appt-recommendations-header {
+        display: block;
+    }
+
+    .appt-rec-count {
+        margin-top: 8px;
+    }
+
+    .appt-rec-summary,
+    .appt-rec-impact-grid,
+    .appt-rec-simulation {
+        grid-template-columns: 1fr;
+    }
+
+    .appt-rec-actions .appt-rec-simulate {
+        margin-left: 0;
+    }
+}

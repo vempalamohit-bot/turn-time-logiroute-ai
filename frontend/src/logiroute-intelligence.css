@@ -1,0 +1,898 @@
+/* LogiRoute AI parity additions. Existing CT styles remain unchanged. */
+
+.lr-ai-panel {
+    margin-top: 12px;
+    border-top: 1px solid #e4ebf2;
+    padding-top: 10px;
+    min-width: 0;
+}
+
+.lr-ai-loading {
+    color: #829ab1;
+    font-size: 12px;
+    padding: 14px 0;
+}
+
+.lr-ai-tabs {
+    display: flex;
+    gap: 5px;
+    overflow-x: auto;
+    padding-bottom: 8px;
+}
+
+.lr-ai-tabs button {
+    flex: 0 0 auto;
+    border: 1px solid #d9e2ec;
+    background: #fff;
+    color: #486581;
+    border-radius: 7px;
+    padding: 7px 9px;
+    font-size: 10px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.lr-ai-tabs button.active {
+    background: #edf6ff;
+    border-color: #84bdf0;
+    color: #1769aa;
+}
+
+.lr-ai-content {
+    min-width: 0;
+}
+
+.lr-ai-content > h3 {
+    margin: 14px 0 7px;
+    color: #334e68;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+}
+
+.lr-stat-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+}
+
+.lr-stat-grid > span {
+    min-width: 0;
+    border: 1px solid #e7edf3;
+    border-radius: 8px;
+    padding: 8px;
+    background: #fbfdff;
+}
+
+.lr-stat-grid small,
+.lr-alternatives small,
+.lr-sequence small,
+.lr-eta-history small,
+.lr-lanes span {
+    display: block;
+    color: #829ab1;
+    font-size: 9px;
+}
+
+.lr-stat-grid b {
+    display: block;
+    margin-top: 2px;
+    color: #243b53;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.lr-progress {
+    margin-top: 10px;
+}
+
+.lr-progress i {
+    display: block;
+    height: 7px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: #e8eef5;
+}
+
+.lr-progress i em {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, #2563eb, #14b8a6);
+}
+
+.lr-progress > span {
+    display: inline-block;
+    width: 50%;
+    margin-top: 4px;
+    color: #829ab1;
+    font-size: 9px;
+}
+
+.lr-progress > span:last-child {
+    text-align: right;
+}
+
+.lr-eta-history {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+}
+
+.lr-eta-history > span {
+    min-width: 72px;
+    border-left: 2px solid #cbd9e6;
+    padding-left: 6px;
+}
+
+.lr-eta-history b,
+.lr-eta-history em {
+    display: block;
+    font-size: 10px;
+    font-style: normal;
+    color: #334e68;
+}
+
+.lr-eta-history em {
+    color: #829ab1;
+    font-size: 8px;
+}
+
+.lr-alternatives {
+    display: grid;
+    gap: 8px;
+}
+
+.lr-alternatives article {
+    border: 1px solid #e4ebf2;
+    border-radius: 9px;
+    padding: 9px;
+    background: #fff;
+}
+
+.lr-alternatives article > div b,
+.lr-dock-recommendation b {
+    display: block;
+    color: #243b53;
+    font-size: 11px;
+}
+
+.lr-alternatives dl {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 5px;
+    margin: 8px 0;
+}
+
+.lr-alternatives dl span {
+    padding: 5px;
+    border-radius: 6px;
+    background: #f6f9fc;
+}
+
+.lr-alternatives button,
+.lr-copilot-input button {
+    border: 1px solid #b8cadb;
+    background: #fff;
+    border-radius: 6px;
+    padding: 6px 8px;
+    font-size: 9px;
+    font-weight: 700;
+    color: #1769aa;
+    cursor: pointer;
+}
+
+.lr-whatif-result,
+.lr-dock-recommendation,
+.lr-copilot-answer {
+    margin-top: 9px;
+    border: 1px solid #cfe2f3;
+    border-radius: 9px;
+    padding: 10px;
+    background: #f4f9fe;
+}
+
+.lr-whatif-result b,
+.lr-whatif-result span,
+.lr-whatif-result small {
+    display: block;
+}
+
+.lr-whatif-result span {
+    margin: 3px 0;
+    font-size: 10px;
+    color: #334e68;
+}
+
+.lr-whatif-result small,
+.lr-model-note {
+    color: #829ab1;
+    font-size: 8px;
+}
+
+.lr-alerts,
+.lr-event-list,
+.lr-sequence,
+.lr-lanes {
+    display: grid;
+    gap: 6px;
+}
+
+.lr-alerts article,
+.lr-event-list article,
+.lr-sequence article,
+.lr-lanes article {
+    border: 1px solid #e4ebf2;
+    border-radius: 7px;
+    padding: 7px;
+    background: #fff;
+}
+
+.lr-alerts article.high,
+.lr-alerts article.critical {
+    border-color: #fac5c5;
+    background: #fff8f8;
+}
+
+.lr-alerts b {
+    font-size: 10px;
+}
+
+.lr-alerts p {
+    margin: 2px 0 0;
+    color: #627d98;
+    font-size: 9px;
+}
+
+.lr-event-list article {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.lr-event-list article > i {
+    width: 7px;
+    height: 7px;
+    flex: 0 0 7px;
+    border-radius: 50%;
+    background: #5b9bd5;
+}
+
+.lr-event-list article > i.high {
+    background: #dc2626;
+}
+
+.lr-event-list b,
+.lr-event-list small {
+    display: block;
+    font-size: 9px;
+}
+
+.lr-event-list small {
+    color: #829ab1;
+}
+
+.lr-sequence article {
+    display: grid;
+    grid-template-columns: 26px minmax(0, 1.5fr) minmax(0, .8fr) minmax(0, .7fr) auto;
+    align-items: center;
+    gap: 5px;
+}
+
+.lr-sequence article.selected {
+    border-color: #8ac3f4;
+    background: #f1f8ff;
+}
+
+.lr-sequence strong {
+    color: #1769aa;
+}
+
+.lr-sequence span b,
+.lr-sequence span small {
+    display: block;
+    overflow-wrap: anywhere;
+}
+
+.lr-sequence em {
+    font-size: 8px;
+    font-style: normal;
+    color: #486581;
+}
+
+.lr-lanes article {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) repeat(3, minmax(0, .7fr));
+    gap: 5px;
+    align-items: center;
+}
+
+.lr-lanes b {
+    color: #334e68;
+    font-size: 10px;
+}
+
+.lr-ai-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin: 8px 0;
+}
+
+.lr-ai-chips button {
+    border: 1px solid #d9e2ec;
+    background: #fff;
+    color: #486581;
+    border-radius: 999px;
+    padding: 5px 8px;
+    font-size: 8px;
+    cursor: pointer;
+}
+
+.lr-copilot-input {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 5px;
+}
+
+.lr-copilot-input input {
+    min-width: 0;
+    border: 1px solid #cbd9e6;
+    border-radius: 6px;
+    padding: 7px;
+    font-size: 10px;
+}
+
+.lr-cluster-shell {
+    background: transparent !important;
+    border: 0 !important;
+}
+
+.lr-cluster {
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-content: center;
+    text-align: center;
+    border: 3px solid #fff;
+    border-radius: 50%;
+    background: #2563eb;
+    color: #fff;
+    box-shadow: 0 3px 10px rgba(15, 42, 67, .24);
+}
+
+.lr-cluster.has-critical {
+    background: #dc2626;
+}
+
+.lr-cluster b {
+    font-size: 13px;
+    line-height: 1;
+}
+
+.lr-cluster small {
+    font-size: 7px;
+    opacity: .82;
+}
+
+@media (max-width: 1100px) {
+    .lr-stat-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .lr-sequence article {
+        grid-template-columns: 26px minmax(0, 1.5fr) repeat(2, minmax(0, .7fr)) auto;
+    }
+}
+
+@media (max-width: 700px) {
+    .lr-stat-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .lr-lanes article {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .lr-sequence article {
+        grid-template-columns: 24px minmax(0, 1fr) auto;
+    }
+
+    .lr-sequence article > span:nth-of-type(n+2) {
+        display: none;
+    }
+}
+
+
+.lr-map-filters {
+    display: grid;
+    grid-template-columns: minmax(220px, 1.4fr) minmax(130px, .6fr) minmax(170px, .8fr) auto;
+    gap: 8px;
+    align-items: end;
+    padding: 8px 12px;
+    border-top: 1px solid #e7edf3;
+    border-bottom: 1px solid #e7edf3;
+    background: #f8fbfd;
+}
+
+.lr-map-filters label {
+    min-width: 0;
+}
+
+.lr-map-filters label small {
+    display: block;
+    margin-bottom: 3px;
+    color: #829ab1;
+    font-size: 8px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.lr-map-filters input,
+.lr-map-filters select {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    height: 30px;
+    border: 1px solid #d7e2ec;
+    border-radius: 6px;
+    background: #fff;
+    color: #334e68;
+    padding: 0 7px;
+    font-size: 10px;
+}
+
+.lr-map-filters > span {
+    padding-bottom: 7px;
+    color: #627d98;
+    font-size: 9px;
+    white-space: nowrap;
+}
+
+@media (max-width: 900px) {
+    .lr-map-filters {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+
+/* ======================================================================
+   LOGIROUTE PAGE LAYOUT
+   Keep the existing map + truck summary in the first row.
+   Detailed AI intelligence gets its own full-width workspace below.
+====================================================================== */
+
+.lr-route-page {
+    display: block !important;
+    min-width: 0;
+}
+
+.lr-route-top-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.65fr) 335px;
+    gap: 13px;
+    align-items: start;
+    min-width: 0;
+}
+
+.lr-route-top-grid > .route-map-panel,
+.lr-route-top-grid > .route-detail {
+    min-width: 0;
+}
+
+/*
+ * The existing legacy route-page rule makes both columns part of one tall
+ * CSS-grid row. Moving them into lr-route-top-grid means the row now ends
+ * immediately after the map / truck-summary cards instead of inheriting the
+ * height of the large intelligence workspace.
+ */
+.lr-route-top-grid .route-map-panel {
+    align-self: start;
+}
+
+.lr-route-top-grid .route-detail {
+    align-self: start;
+    order: initial !important;
+}
+
+/* Full-width intelligence workspace. */
+.lr-intelligence-workspace {
+    margin-top: 13px;
+    min-width: 0;
+    overflow: hidden;
+
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    box-shadow: 0 2px 10px #19304e09;
+}
+
+.lr-intelligence-workspace-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 20px;
+
+    padding: 16px 18px 14px;
+    border-bottom: 1px solid #e4ebf2;
+}
+
+.lr-intelligence-workspace-head > div:first-child {
+    min-width: 0;
+}
+
+.lr-intelligence-workspace-head small {
+    color: var(--blue);
+    font-size: 7px;
+    font-weight: 800;
+    letter-spacing: .08em;
+}
+
+.lr-intelligence-workspace-head h2 {
+    margin: 4px 0 3px;
+    color: #1c2c42;
+    font-size: 15px;
+}
+
+.lr-intelligence-workspace-head p {
+    max-width: 720px;
+    margin: 0;
+    color: #758397;
+    font-size: 9px;
+    line-height: 1.45;
+}
+
+.lr-selected-trip {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(100px, auto));
+    flex: 0 0 auto;
+
+    border: 1px solid #e1e9f0;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.lr-selected-trip > span {
+    min-width: 0;
+    padding: 8px 11px;
+    border-right: 1px solid #e1e9f0;
+    background: #fbfdff;
+}
+
+.lr-selected-trip > span:last-child {
+    border-right: 0;
+}
+
+.lr-selected-trip small,
+.lr-selected-trip b {
+    display: block;
+}
+
+.lr-selected-trip small {
+    margin-bottom: 2px;
+    color: #829ab1;
+    font-size: 7px;
+    text-transform: uppercase;
+}
+
+.lr-selected-trip b {
+    color: #243b53;
+    font-size: 10px;
+    white-space: nowrap;
+}
+
+/* The panel is now a workspace, not a sidebar widget. */
+.lr-intelligence-workspace > .lr-ai-panel {
+    width: auto;
+    margin-top: 0;
+    padding: 0;
+    border-top: 0;
+}
+
+.lr-intelligence-workspace .lr-ai-tabs {
+    margin: 0;
+    padding: 10px 18px;
+    border-bottom: 1px solid #e7edf3;
+    background: #fbfdff;
+}
+
+.lr-intelligence-workspace .lr-ai-tabs button {
+    min-height: 30px;
+    padding: 7px 13px;
+    font-size: 9px;
+}
+
+.lr-intelligence-workspace .lr-ai-content {
+    padding: 16px 18px 18px;
+}
+
+/* Let the intelligence cards use the available width rather than behaving
+   like narrow right-rail controls. */
+.lr-intelligence-workspace .lr-stat-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.lr-intelligence-workspace .lr-stat-grid > span {
+    min-height: 58px;
+    padding: 10px;
+}
+
+.lr-intelligence-workspace .lr-stat-grid small {
+    font-size: 8px;
+}
+
+.lr-intelligence-workspace .lr-stat-grid b {
+    margin-top: 5px;
+    font-size: 15px;
+}
+
+.lr-intelligence-workspace .lr-progress {
+    max-width: none;
+    margin-top: 14px;
+}
+
+.lr-intelligence-workspace .lr-eta-history {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(105px, 1fr));
+    gap: 8px;
+    overflow: visible;
+}
+
+.lr-intelligence-workspace .lr-eta-history > span {
+    min-width: 0;
+    padding: 8px 9px;
+    border: 1px solid #e4ebf2;
+    border-left: 3px solid #7ab6ef;
+    border-radius: 7px;
+    background: #fbfdff;
+}
+
+.lr-intelligence-workspace .lr-alternatives {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.lr-intelligence-workspace .lr-alternatives article {
+    display: flex;
+    flex-direction: column;
+    min-height: 160px;
+}
+
+.lr-intelligence-workspace .lr-alternatives article > button {
+    margin-top: auto;
+    align-self: flex-start;
+}
+
+.lr-intelligence-workspace .lr-alerts {
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+}
+
+.lr-intelligence-workspace .lr-event-list {
+    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+}
+
+.lr-intelligence-workspace .lr-sequence {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.lr-intelligence-workspace .lr-lanes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.lr-intelligence-workspace .lr-lanes article {
+    grid-template-columns: minmax(150px, 1.5fr) repeat(3, minmax(80px, .65fr));
+}
+
+.lr-intelligence-workspace .lr-copilot-answer {
+    min-height: 74px;
+    margin-top: 0;
+    font-size: 11px;
+    line-height: 1.55;
+}
+
+.lr-intelligence-workspace .lr-ai-chips {
+    margin: 10px 0;
+}
+
+.lr-intelligence-workspace .lr-ai-chips button {
+    padding: 7px 10px;
+    font-size: 9px;
+}
+
+.lr-intelligence-workspace .lr-copilot-input input {
+    min-height: 34px;
+    font-size: 10px;
+}
+
+.lr-intelligence-workspace .lr-copilot-input button {
+    min-width: 72px;
+}
+
+/* Keep the map card visually finite. The detailed workspace below is allowed
+   to grow independently, eliminating the large blank map-column area. */
+.lr-route-top-grid .logiroute-real-map {
+    height: 520px;
+}
+
+.lr-route-top-grid .logiroute-leaflet-map {
+    min-height: 520px;
+}
+
+/* Existing five-item summary now has five equal cells. */
+.lr-route-top-grid .route-summary {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 1350px) {
+    .lr-route-top-grid {
+        grid-template-columns: minmax(0, 1fr) 315px;
+    }
+
+    .lr-intelligence-workspace .lr-stat-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .lr-selected-trip {
+        grid-template-columns: repeat(3, minmax(86px, auto));
+    }
+}
+
+@media (max-width: 1100px) {
+    .lr-route-top-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .lr-route-top-grid .route-detail {
+        order: initial !important;
+    }
+
+    .lr-intelligence-workspace-head {
+        display: block;
+    }
+
+    .lr-selected-trip {
+        width: 100%;
+        margin-top: 12px;
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .lr-intelligence-workspace .lr-alternatives {
+        grid-template-columns: 1fr;
+    }
+
+    .lr-intelligence-workspace .lr-sequence,
+    .lr-intelligence-workspace .lr-lanes {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 760px) {
+    .lr-intelligence-workspace {
+        border-radius: 8px;
+    }
+
+    .lr-intelligence-workspace-head {
+        padding: 13px;
+    }
+
+    .lr-intelligence-workspace .lr-ai-tabs {
+        padding: 8px 12px;
+    }
+
+    .lr-intelligence-workspace .lr-ai-content {
+        padding: 12px;
+    }
+
+    .lr-intelligence-workspace .lr-stat-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .lr-selected-trip {
+        grid-template-columns: 1fr;
+    }
+
+    .lr-selected-trip > span {
+        border-right: 0;
+        border-bottom: 1px solid #e1e9f0;
+    }
+
+    .lr-selected-trip > span:last-child {
+        border-bottom: 0;
+    }
+
+    .lr-route-top-grid .route-summary {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .lr-intelligence-workspace .lr-lanes article {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+
+/* ================================================================
+   ROUTE DECISION CONSISTENCY V4
+================================================================ */
+
+.lr-route-decision {
+    margin-top: 14px;
+    padding: 11px 13px;
+    border: 1px solid #b9d8f2;
+    border-radius: 8px;
+    background: #f3f9ff;
+}
+
+.lr-route-decision small,
+.lr-route-decision b,
+.lr-route-decision span {
+    display: block;
+}
+
+.lr-route-decision small {
+    color: #1769aa;
+    font-size: 8px;
+    font-weight: 800;
+    letter-spacing: .06em;
+}
+
+.lr-route-decision b {
+    margin-top: 3px;
+    color: #163a5f;
+    font-size: 14px;
+}
+
+.lr-route-decision span {
+    margin-top: 3px;
+    color: #627d98;
+    font-size: 9px;
+}
+
+.lr-alternatives article.recommended {
+    border-color: #84c5a7;
+    background: #f7fffa;
+    box-shadow: inset 0 3px 0 #25a56a;
+}
+
+.lr-recommended-badge {
+    display: inline-block;
+    margin-left: 7px;
+    padding: 2px 5px;
+    border-radius: 999px;
+    background: #e4f8ed;
+    color: #16824f;
+    font-size: 7px;
+    font-style: normal;
+    font-weight: 800;
+    vertical-align: middle;
+}
+
+.lr-alternatives article > small.danger {
+    color: #c83d3d;
+    margin: 1px 0 7px;
+}
+
+.lr-alternatives article > small.green-text {
+    color: #16824f;
+    margin: 1px 0 7px;
+}
+
+.lr-whatif-result.worse_than_current {
+    border-color: #f3c2c2;
+    background: #fff8f8;
+}
+
+.lr-whatif-result.recommended,
+.lr-whatif-result.keep_current {
+    border-color: #b8dfca;
+    background: #f6fff9;
+}
+
+.lr-whatif-result small + small {
+    margin-top: 3px;
+}

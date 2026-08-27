@@ -4,6 +4,9 @@ import { api, type Alert, type Analytics, type Appointment, type Brief, type Car
 import { AlertParityActions, AnalyticsParity, AppointmentParityActions, AppointmentParityDetails, MissionParityActions, RecommendationDecisionActions } from "./ttmParity";
 import LogiRouteMap from "./LogiRouteMap";
 import "./logiroute-map.css";
+import LogiRouteIntelligencePanel from "./LogiRouteIntelligencePanel";
+import { logiRouteApi, type LogiRouteIntelligence, type LogiRouteNetworkIntelligence } from "./logirouteApi";
+import "./logiroute-intelligence.css";
 
 const money = (n: number) => new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 }).format(n);
 const time = (s: string) => new Date(s).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
@@ -49,16 +52,84 @@ function Carriers({ items, routes }: { items: Carrier[]; routes: RouteLoad[] }) 
 function Alerts({ items, onAck, onOpen }: { items: Alert[]; onAck: (id: string) => void; onOpen: (id: string) => void }) { return <section className="alert-list">{items.map(a => <article className={`alert-card ${a.acknowledged ? "resolved" : ""}`} key={a.alert_id}><span className={`alert-symbol ${a.severity}`}><AlertTriangle /></span><div><small>{a.severity.toUpperCase()} · {dateTime(a.created_at)}</small><h2>{a.title}</h2><p>{a.message}</p><b>{a.appointment_id}</b></div><AlertParityActions alert={a} onAck={onAck} onOpen={onOpen} /></article>)}</section> }
 function AnalyticsPage({ data, appointments, facilityId }: { data: Analytics; appointments: Appointment[]; facilityId: string }) { const max = Math.max(...Object.values(data.risk_distribution), 1); return <><section className="kpis"><Kpi label="Total appointments" value={`${data.total_appointments}`} note="Current dataset" icon={<CalendarClock />} tone="blue" /><Kpi label="Expected late" value={`${data.expected_late_pct}%`} note={`${data.expected_late} live ETA exceptions`} icon={<Route />} tone="red" /><Kpi label="Average risk" value={`${data.average_risk_score}`} note="Portfolio score" icon={<Activity />} tone="purple" /><Kpi label="Traffic delay" value={`${data.average_traffic_delay} min`} note="Average active route" icon={<Truck />} tone="red" /><Kpi label="Exposure" value={money(data.total_exposure)} note="Potential detention and SLA cost" icon={<CircleDollarSign />} tone="green" /></section><section className="analytics-grid"><article className="panel chart"><Title title="Risk distribution" subtitle="Appointments by current operational risk" />{Object.entries(data.risk_distribution).map(([k, v]) => <div className="chart-row" key={k}><span>{k}</span><i><em className={k.toLowerCase()} style={{ width: `${v / max * 100}%` }} /></i><b>{v}</b></div>)}</article><article className="panel chart"><Title title="Route execution" subtitle="Live LogiRoute status distribution" />{Object.entries(data.route_status_distribution).map(([k, v]) => <div className="chart-row" key={k}><span>{k.replaceAll("_", " ")}</span><i><em className={k} style={{ width: `${v / Math.max(...Object.values(data.route_status_distribution), 1) * 100}%` }} /></i><b>{v}</b></div>)}</article><article className="panel table-page wide"><Title title="SLA exposure detail" subtitle="Highest impact appointments" /><div className="table-scroll"><table><thead><tr><th>Appointment</th><th>Carrier</th><th>Late minutes</th><th>Predicted duration</th><th>SLA</th><th>Exposure</th></tr></thead><tbody>{[...appointments].sort((a, b) => b.financial_exposure - a.financial_exposure).slice(0, 10).map(a => <tr key={a.appointment_id}><td><b>{a.appointment_id}</b></td><td>{a.carrier}</td><td>{a.late_minutes}</td><td>{a.predicted_duration_minutes}</td><td>{a.sla_minutes}</td><td className="danger">{money(a.financial_exposure)}</td></tr>)}</tbody></table></div></article></section><AnalyticsParity facilityId={facilityId} /></> }
 function LogiRoute({ items, facilityId, facilityName, onAppointment }: { items: RouteLoad[]; facilityId: string; facilityName?: string; onAppointment: (id: string) => void }) {
-    const [selected, setSelected] = useState<RouteLoad | undefined>(items[0]), [filter, setFilter] = useState("all");
+    const [selected, setSelected] = useState<RouteLoad | undefined>(items[0]);
+    const [filter, setFilter] = useState("all");
+    const [riskFilter, setRiskFilter] = useState("all");
+    const [carrierFilter, setCarrierFilter] = useState("all");
+    const [search, setSearch] = useState("");
+    const [intelligence, setIntelligence] = useState<LogiRouteIntelligence | null>(null);
+    const [network, setNetwork] = useState<LogiRouteNetworkIntelligence | null>(null);
 
     useEffect(() => {
         setSelected(prev => prev ? (items.find(x => x.load_id === prev.load_id) || items[0]) : items[0]);
     }, [items]);
 
-    const shown = items.filter(r => filter === "all" || r.route_status === filter);
-    const filters = ["all", "major_disruption", "delayed", "weather_watch", "on_route", "arriving", "arrived"];
+    useEffect(() => {
+        if (!selected?.load_id) {
+            setIntelligence(null);
+            return;
+        }
+        let cancelled = false;
+        const refresh = async () => {
+            try {
+                const value = await logiRouteApi.intelligence(selected.load_id);
+                if (!cancelled) setIntelligence(value);
+            } catch (error) {
+                console.error("Unable to refresh LogiRoute intelligence", error);
+            }
+        };
+        void refresh();
+        const timer = window.setInterval(refresh, 15000);
+        return () => {
+            cancelled = true;
+            window.clearInterval(timer);
+        };
+    }, [selected?.load_id]);
 
-    return <section className="route-page">
+    useEffect(() => {
+        let cancelled = false;
+        const refresh = async () => {
+            try {
+                const value = await logiRouteApi.network(facilityId);
+                if (!cancelled) setNetwork(value);
+            } catch (error) {
+                console.error("Unable to refresh LogiRoute network intelligence", error);
+            }
+        };
+        void refresh();
+        const timer = window.setInterval(refresh, 30000);
+        return () => {
+            cancelled = true;
+            window.clearInterval(timer);
+        };
+    }, [facilityId]);
+
+    const carriers = [...new Set(items.map(item => item.carrier))].sort();
+
+    const hasSelectedIntelligence =
+        intelligence !== null &&
+        selected !== undefined &&
+        intelligence.load_id === selected.load_id;
+
+    const selectedLiveEta: string =
+        hasSelectedIntelligence
+            ? intelligence.live_eta
+            : selected?.live_eta ?? "";
+
+    const selectedLateMinutes: number =
+        hasSelectedIntelligence
+            ? intelligence.canonical_late_minutes
+            : selected?.late_minutes ?? 0;
+
+    const shown = items.filter(route =>
+        (filter === "all" || route.route_status === filter) &&
+        (riskFilter === "all" || route.risk_level === riskFilter) &&
+        (carrierFilter === "all" || route.carrier === carrierFilter) &&
+        (!search || `${route.load_id} ${route.appointment_id} ${route.carrier} ${route.current_location}`.toLowerCase().includes(search.toLowerCase()))
+    );
+
+    return <section className="route-page lr-route-page">
+        <div className="lr-route-top-grid">
         <article className="route-map-panel">
             <div className="route-toolbar">
                 <div>
@@ -66,8 +137,32 @@ function LogiRoute({ items, facilityId, facilityName, onAppointment }: { items: 
                     <h2>Live inbound network</h2>
                 </div>
                 <div className="filters">
-                    {filters.map(f => <button className={filter === f ? "active" : ""} onClick={() => setFilter(f)} key={f}>{f.replaceAll("_", " ")}</button>)}
+                    {["all", "major_disruption", "delayed", "weather_watch", "on_route", "arriving", "arrived"].map(f =>
+                        <button className={filter === f ? "active" : ""} onClick={() => setFilter(f)} key={f}>{f.replaceAll("_", " ")}</button>
+                    )}
                 </div>
+            </div>
+
+            <div className="lr-map-filters">
+                <label>
+                    <small>Search map</small>
+                    <input value={search} onChange={e => setSearch(e.target.value)} placeholder="Load, appointment, carrier, location…" />
+                </label>
+                <label>
+                    <small>Risk</small>
+                    <select value={riskFilter} onChange={e => setRiskFilter(e.target.value)}>
+                        <option value="all">All risks</option>
+                        {["Critical", "High", "Medium", "Low"].map(value => <option key={value}>{value}</option>)}
+                    </select>
+                </label>
+                <label>
+                    <small>Carrier</small>
+                    <select value={carrierFilter} onChange={e => setCarrierFilter(e.target.value)}>
+                        <option value="all">All carriers</option>
+                        {carriers.map(value => <option key={value}>{value}</option>)}
+                    </select>
+                </label>
+                <span>{shown.length} visible vehicles</span>
             </div>
 
             <LogiRouteMap
@@ -76,12 +171,14 @@ function LogiRoute({ items, facilityId, facilityName, onAppointment }: { items: 
                 facilityId={facilityId}
                 facilityName={facilityName}
                 onSelectTruck={setSelected}
+                intelligence={intelligence}
             />
 
             <div className="route-summary">
                 <span><b>{items.length}</b> tracked loads</span>
                 <span><b>{items.filter(r => r.late_minutes > 0).length}</b> predicted late</span>
                 <span><b>{items.filter(r => r.route_status === "major_disruption").length}</b> major disruptions</span>
+                <span><b>{network?.inside_geofence ?? 0}</b> inside geofence</span>
                 <span><b>15 sec</b> live refresh</span>
             </div>
         </article>
@@ -96,9 +193,9 @@ function LogiRoute({ items, facilityId, facilityName, onAppointment }: { items: 
 
             <div className="eta">
                 <small>LIVE ARRIVAL FORECAST</small>
-                <b>{time(selected.live_eta)}</b>
-                <span className={selected.late_minutes ? "danger" : "green-text"}>
-                    {selected.late_minutes ? `${selected.late_minutes} min late` : "On time"}
+                <b>{time(selectedLiveEta)}</b>
+                <span className={selectedLateMinutes ? "danger" : "green-text"}>
+                    {selectedLateMinutes ? `${selectedLateMinutes} min late` : "On time"}
                 </span>
             </div>
 
@@ -115,7 +212,7 @@ function LogiRoute({ items, facilityId, facilityName, onAppointment }: { items: 
 
             <div className="route-impact">
                 <small>TURN TIME IMPACT</small>
-                <p>{selected.late_minutes
+                <p>{selectedLateMinutes
                     ? "Live ETA moved beyond the appointment schedule. Turn Time has recalculated dock conflict, SLA recovery and financial exposure."
                     : "Truck remains inside its appointment window. No recovery action is required."}
                 </p>
@@ -125,6 +222,42 @@ function LogiRoute({ items, facilityId, facilityName, onAppointment }: { items: 
                 Open Turn Time appointment
             </button>
         </aside>}
+        </div>
+
+        <section className="lr-intelligence-workspace">
+            <div className="lr-intelligence-workspace-head">
+                <div>
+                    <small>LOGIROUTE AI INTELLIGENCE</small>
+                    <h2>Predictive route & dock intelligence</h2>
+                    <p>
+                        Live route progression, operational risk, ETA intelligence,
+                        dock orchestration, lane analytics and AI decision support.
+                    </p>
+                </div>
+
+                {selected && (
+                    <div className="lr-selected-trip">
+                        <span>
+                            <small>Selected load</small>
+                            <b>{selected.load_id}</b>
+                        </span>
+                        <span>
+                            <small>Appointment</small>
+                            <b>{selected.appointment_id}</b>
+                        </span>
+                        <span>
+                            <small>Live ETA</small>
+                            <b>{time(selectedLiveEta)}</b>
+                        </span>
+                    </div>
+                )}
+            </div>
+
+            <LogiRouteIntelligencePanel
+                intelligence={intelligence}
+                network={network}
+            />
+        </section>
     </section>
 }
 function Missions({ items, appointments, onOpen }: { items: Mission[]; appointments: Appointment[]; onOpen: (id: string) => void }) { const [status, setStatus] = useState("all"); const shown = items.filter(m => status === "all" || m.status === status); return <><div className="page-toolbar"><div className="filters">{["all", "open", "monitoring"].map(s => <button className={status === s ? "active" : ""} onClick={() => setStatus(s)} key={s}>{s}</button>)}</div><span>{shown.length} operational missions</span></div><section className="mission-grid">{shown.map(m => { const a = appointments.find(x => x.appointment_id === m.appointment_id); return <article className="mission-card" key={m.mission_id}><div><Badge value={m.priority} /><Badge value={m.status} /></div><small>{m.mission_id} · DUE IN {m.due_minutes} MIN</small><h2>{m.title}</h2><p>{m.objective}</p><dl><div><dt>Appointment</dt><dd>{m.appointment_id}</dd></div><div><dt>Carrier</dt><dd>{a?.carrier}</dd></div><div><dt>Owner</dt><dd>{m.owner}</dd></div><div><dt>Dock</dt><dd>{a?.dock_id}</dd></div></dl><MissionParityActions mission={m} onOpen={onOpen} /></article> })}</section></> }
