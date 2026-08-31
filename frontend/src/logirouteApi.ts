@@ -47,6 +47,8 @@ export type LogiRouteAlternative = {
     travel_minutes: number;
     eta: string;
     late_minutes: number;
+    estimated_cost_usd: number;
+    composite_score: number;
     eta_confidence: number;
     delta_minutes_vs_current: number;
     minutes_saved_vs_current: number;
@@ -59,6 +61,7 @@ export type LogiRouteAlternative = {
 export type LogiRouteWhatIfResult = LogiRouteAlternative & {
     load_id: string;
     late_minutes_reduced: number;
+    cost_delta_vs_current_usd: number;
     estimated_cost_avoided: number;
     verdict: "recommended" | "keep_current" | "worse_than_current" | "no_material_change" | "improves_but_not_best";
     modeled: boolean;
@@ -108,6 +111,59 @@ export type LogiRouteIntelligence = {
     eta_history: LogiRouteEtaHistoryPoint[];
     events: LogiRouteEvent[];
     alerts: { type: string; severity: string; title: string; detail: string }[];
+    route_update_policy: {
+        interval_minutes: number;
+        last_evaluated_at: string | null;
+        next_evaluation_at: string | null;
+        cycle_due_now: boolean;
+    };
+    cost_intelligence: {
+        planned_cost_usd: number;
+        current_estimated_cost_usd: number;
+        actual_cost_usd: number | null;
+        cost_variance_usd: number;
+        cost_variance_pct: number;
+        planned_distance_miles: number;
+        current_estimated_distance_miles: number;
+        components: {
+            fuel_usd: number;
+            toll_usd: number;
+            driver_usd: number;
+            maintenance_usd: number;
+            detention_usd: number;
+            load_factor_usd: number;
+        };
+    };
+    deviation_management: {
+        event_id: number | null;
+        status: string;
+        classification: string;
+        deviation_miles: number;
+        additional_minutes: number;
+        additional_cost_usd: number;
+        probable_reason: string | null;
+        reason_code: string | null;
+        reason_note: string | null;
+        reason_reported_by: string | null;
+        reason_reported_at: string | null;
+        reason_required: boolean;
+    };
+    approval_workflow: {
+        approval_id: number | null;
+        required: boolean;
+        status: string;
+        reason: string | null;
+        requested_cost_impact_usd: number;
+        requested_at: string | null;
+        decided_by: string | null;
+        decided_at: string | null;
+    };
+    audit_trail: {
+        audit_id: number;
+        event_type: string;
+        created_at: string;
+        detail: Record<string, unknown> | null;
+    }[];
     alternative_routes: LogiRouteAlternative[];
     route_recommendation: {
         mode: string;
@@ -190,6 +246,34 @@ export const logiRouteApi = {
         }>("/logiroute/copilot", {
             method: "POST",
             body: JSON.stringify({ load_id: loadId, question }),
+        }),
+
+    submitDeviationReason: (
+        eventId: number,
+        payload: { reason_code: string; reason_note?: string; reported_by?: string }
+    ) =>
+        request<{
+            event_id: number;
+            status: string;
+            classification: string;
+            reason_code: string;
+        }>(`/logiroute/deviations/${eventId}/reason`, {
+            method: "POST",
+            body: JSON.stringify(payload),
+        }),
+
+    decideApproval: (
+        approvalId: number,
+        payload: { decision: "approved" | "rejected" | "needs_info"; decided_by?: string; decision_note?: string }
+    ) =>
+        request<{
+            approval_id: number;
+            status: string;
+            decided_by: string;
+            decided_at: string;
+        }>(`/logiroute/approvals/${approvalId}`, {
+            method: "PATCH",
+            body: JSON.stringify(payload),
         }),
 };
 

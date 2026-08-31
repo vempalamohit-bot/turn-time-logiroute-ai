@@ -26,12 +26,17 @@ export default function LogiRouteIntelligencePanel({
     intelligence: LogiRouteIntelligence | null;
     network: LogiRouteNetworkIntelligence | null;
 }) {
-    const [tab, setTab] = useState<"trip" | "risk" | "dock" | "analytics" | "ai">("trip");
+    const [tab, setTab] = useState<"trip" | "risk" | "cost" | "dock" | "analytics" | "ai">("trip");
     const [whatIf, setWhatIf] = useState<LogiRouteWhatIfResult | null>(null);
     const [whatIfBusy, setWhatIfBusy] = useState<string | null>(null);
     const [question, setQuestion] = useState("Why is this truck at risk?");
     const [answer, setAnswer] = useState("");
     const [copilotBusy, setCopilotBusy] = useState(false);
+    const [reasonCode, setReasonCode] = useState("traffic");
+    const [reasonNote, setReasonNote] = useState("");
+    const [reasonBusy, setReasonBusy] = useState(false);
+    const [approvalBusy, setApprovalBusy] = useState(false);
+    const [approvalNote, setApprovalNote] = useState("");
 
     const selectedSequence = useMemo(
         () => intelligence?.arrival_sequence.find(x => x.selected),
@@ -67,12 +72,41 @@ export default function LogiRouteIntelligencePanel({
         }
     }
 
+    async function submitReason() {
+        if (!intelligence?.deviation_management.event_id) return;
+        setReasonBusy(true);
+        try {
+            await logiRouteApi.submitDeviationReason(intelligence!.deviation_management.event_id, {
+                reason_code: reasonCode,
+                reason_note: reasonNote || undefined,
+                reported_by: "dispatcher",
+            });
+        } finally {
+            setReasonBusy(false);
+        }
+    }
+
+    async function decideApproval(decision: "approved" | "rejected" | "needs_info") {
+        if (!intelligence?.approval_workflow.approval_id) return;
+        setApprovalBusy(true);
+        try {
+            await logiRouteApi.decideApproval(intelligence!.approval_workflow.approval_id, {
+                decision,
+                decided_by: "operations_manager",
+                decision_note: approvalNote || undefined,
+            });
+        } finally {
+            setApprovalBusy(false);
+        }
+    }
+
     return (
         <section className="lr-ai-panel">
             <div className="lr-ai-tabs" role="tablist" aria-label="LogiRoute intelligence">
                 {[
                     ["trip", "Trip"],
                     ["risk", "Risk & events"],
+                    ["cost", "Cost & approvals"],
                     ["dock", "Dock orchestration"],
                     ["analytics", "Lane analytics"],
                     ["ai", "AI Copilot"],
@@ -141,6 +175,7 @@ export default function LogiRouteIntelligencePanel({
                                     <span><small>ETA</small><b>{shortTime(route.eta)}</b></span>
                                     <span><small>Travel</small><b>{route.travel_minutes} min</b></span>
                                     <span><small>Late</small><b>{route.late_minutes} min</b></span>
+                                    <span><small>Trip cost</small><b>{money(route.estimated_cost_usd)}</b></span>
                                 </dl>
                                 <small className={route.delta_minutes_vs_current > 0 ? "danger" : "green-text"}>
                                     {route.mode === "current"
@@ -180,7 +215,7 @@ export default function LogiRouteIntelligencePanel({
                                 {" · "}
                                 {whatIf.late_minutes_reduced} late min reduced
                                 {" · "}
-                                {money(whatIf.estimated_cost_avoided)} modeled cost avoided
+                                {whatIf.cost_delta_vs_current_usd > 0 ? `+${money(whatIf.cost_delta_vs_current_usd)} cost` : `${money(whatIf.estimated_cost_avoided)} modeled cost avoided`}
                             </span>
                             <small>
                                 Recommended decision: {whatIf.recommended_label}.{" "}
@@ -228,6 +263,99 @@ export default function LogiRouteIntelligencePanel({
                                 </div>
                             </article>
                         )) : <p>No material route events in the retained telemetry window.</p>}
+                    </div>
+                </div>
+            )}
+
+            {tab === "cost" && (
+                <div className="lr-ai-content">
+                    <div className="lr-stat-grid">
+                        <span><small>Planned cost</small><b>{money(intelligence.cost_intelligence.planned_cost_usd)}</b></span>
+                        <span><small>Current estimate</small><b>{money(intelligence.cost_intelligence.current_estimated_cost_usd)}</b></span>
+                        <span><small>Actual cost</small><b>{intelligence.cost_intelligence.actual_cost_usd === null ? "—" : money(intelligence.cost_intelligence.actual_cost_usd)}</b></span>
+                        <span><small>Cost variance</small><b className={intelligence.cost_intelligence.cost_variance_usd > 0 ? "danger" : "green-text"}>{money(intelligence.cost_intelligence.cost_variance_usd)}</b></span>
+                        <span><small>Variance %</small><b>{intelligence.cost_intelligence.cost_variance_pct}%</b></span>
+                        <span><small>Update interval</small><b>{intelligence.route_update_policy.interval_minutes} min</b></span>
+                    </div>
+
+                    <div className="lr-route-decision">
+                        <small>COST COMPONENTS</small>
+                        <span>
+                            Fuel {money(intelligence.cost_intelligence.components.fuel_usd)} · Toll {money(intelligence.cost_intelligence.components.toll_usd)} · Driver {money(intelligence.cost_intelligence.components.driver_usd)} · Maintenance {money(intelligence.cost_intelligence.components.maintenance_usd)} · Detention {money(intelligence.cost_intelligence.components.detention_usd)} · Load factor {money(intelligence.cost_intelligence.components.load_factor_usd)}
+                        </span>
+                    </div>
+
+                    <div className="lr-route-decision">
+                        <small>DEVIATION CLASSIFICATION</small>
+                        <b>{intelligence.deviation_management.classification.replaceAll("_", " ")}</b>
+                        <span>
+                            {intelligence.deviation_management.deviation_miles} mi deviation · {intelligence.deviation_management.additional_minutes} min impact · {money(intelligence.deviation_management.additional_cost_usd)} additional modeled cost
+                        </span>
+                    </div>
+
+                    {intelligence.deviation_management.reason_required && intelligence.deviation_management.event_id && (
+                        <div className="lr-copilot-input" style={{ flexWrap: "wrap", gap: 8 }}>
+                            <select value={reasonCode} onChange={event => setReasonCode(event.target.value)}>
+                                <option value="traffic">Traffic</option>
+                                <option value="road_closure">Road closure</option>
+                                <option value="accident">Accident</option>
+                                <option value="weather">Weather</option>
+                                <option value="emergency">Emergency</option>
+                                <option value="customer_request">Customer request</option>
+                                <option value="vehicle_issue">Vehicle issue</option>
+                                <option value="navigation_issue">Navigation issue</option>
+                                <option value="dispatcher_instruction">Dispatcher instruction</option>
+                                <option value="driver_selected_alternate_route">Driver alternate route</option>
+                                <option value="other_operational_reason">Other operational reason</option>
+                            </select>
+                            <input
+                                value={reasonNote}
+                                onChange={event => setReasonNote(event.target.value)}
+                                placeholder="Optional context from driver/dispatcher"
+                            />
+                            <button type="button" disabled={reasonBusy} onClick={() => void submitReason()}>
+                                {reasonBusy ? "Submitting…" : "Submit deviation reason"}
+                            </button>
+                        </div>
+                    )}
+
+                    {intelligence.approval_workflow.required && (
+                        <>
+                            <div className="lr-route-decision">
+                                <small>MANAGEMENT APPROVAL</small>
+                                <b>{intelligence.approval_workflow.status.replaceAll("_", " ")}</b>
+                                <span>
+                                    {intelligence.approval_workflow.reason || "Manager decision required"}
+                                    {" · Impact "}
+                                    {money(intelligence.approval_workflow.requested_cost_impact_usd)}
+                                </span>
+                            </div>
+                            {intelligence.approval_workflow.status === "pending" && intelligence.approval_workflow.approval_id && (
+                                <div className="lr-copilot-input" style={{ flexWrap: "wrap", gap: 8 }}>
+                                    <input
+                                        value={approvalNote}
+                                        onChange={event => setApprovalNote(event.target.value)}
+                                        placeholder="Decision note (optional)"
+                                    />
+                                    <button type="button" disabled={approvalBusy} onClick={() => void decideApproval("approved")}>Approve</button>
+                                    <button type="button" disabled={approvalBusy} onClick={() => void decideApproval("needs_info")}>Needs info</button>
+                                    <button type="button" disabled={approvalBusy} onClick={() => void decideApproval("rejected")}>Reject</button>
+                                </div>
+                            )}
+                        </>
+                    )}
+
+                    <h3>Recent audit events</h3>
+                    <div className="lr-event-list">
+                        {intelligence.audit_trail.length ? intelligence.audit_trail.map(event => (
+                            <article key={event.audit_id}>
+                                <i className="info" />
+                                <div>
+                                    <b>{event.event_type.replaceAll("_", " ")}</b>
+                                    <small>{shortTime(event.created_at)}</small>
+                                </div>
+                            </article>
+                        )) : <p>No LogiRoute audit events yet for this load.</p>}
                     </div>
                 </div>
             )}

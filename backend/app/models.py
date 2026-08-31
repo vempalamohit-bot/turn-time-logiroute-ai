@@ -36,3 +36,66 @@ class ActivityLog(Base):
 class RouteTelemetry(Base):
     __tablename__="route_telemetry"
     telemetry_id:Mapped[int]=mapped_column(BigInteger,primary_key=True); load_id:Mapped[str]=mapped_column(ForeignKey("loads.load_id")); latitude:Mapped[Decimal]=mapped_column(Numeric(9,6)); longitude:Mapped[Decimal]=mapped_column(Numeric(9,6)); speed_mph:Mapped[Decimal]=mapped_column(Numeric(6,2)); heading_degrees:Mapped[int]=mapped_column(Integer); distance_remaining_miles:Mapped[Decimal]=mapped_column(Numeric(8,2)); traffic_delay_minutes:Mapped[int]=mapped_column(Integer); weather_delay_minutes:Mapped[int]=mapped_column(Integer); route_status:Mapped[str]=mapped_column(String(30)); current_location:Mapped[str]=mapped_column(String(140)); next_waypoint:Mapped[str]=mapped_column(String(140)); recorded_at:Mapped[datetime]=mapped_column(DateTime(timezone=True),server_default=func.now())
+
+class LogiRouteCostSnapshot(Base):
+    __tablename__="logiroute_cost_snapshots"
+    snapshot_id:Mapped[int]=mapped_column(BigInteger,primary_key=True)
+    load_id:Mapped[str]=mapped_column(ForeignKey("loads.load_id"),index=True)
+    appointment_id:Mapped[str]=mapped_column(ForeignKey("appointments.appointment_id"),index=True)
+    planned_distance_miles:Mapped[Decimal]=mapped_column(Numeric(10,2),default=0)
+    current_estimated_distance_miles:Mapped[Decimal]=mapped_column(Numeric(10,2),default=0)
+    planned_cost_usd:Mapped[Decimal]=mapped_column(Numeric(12,2),default=0)
+    estimated_cost_usd:Mapped[Decimal]=mapped_column(Numeric(12,2),default=0)
+    actual_cost_usd:Mapped[Decimal|None]=mapped_column(Numeric(12,2),nullable=True)
+    cost_variance_usd:Mapped[Decimal]=mapped_column(Numeric(12,2),default=0)
+    cost_variance_pct:Mapped[Decimal]=mapped_column(Numeric(7,2),default=0)
+    fuel_cost_usd:Mapped[Decimal]=mapped_column(Numeric(12,2),default=0)
+    toll_cost_usd:Mapped[Decimal]=mapped_column(Numeric(12,2),default=0)
+    driver_cost_usd:Mapped[Decimal]=mapped_column(Numeric(12,2),default=0)
+    maintenance_cost_usd:Mapped[Decimal]=mapped_column(Numeric(12,2),default=0)
+    detention_cost_usd:Mapped[Decimal]=mapped_column(Numeric(12,2),default=0)
+    load_factor_cost_usd:Mapped[Decimal]=mapped_column(Numeric(12,2),default=0)
+    last_recalculated_at:Mapped[datetime]=mapped_column(DateTime(timezone=True),server_default=func.now(),index=True)
+
+class LogiRouteDeviationEvent(Base):
+    __tablename__="logiroute_deviation_events"
+    event_id:Mapped[int]=mapped_column(BigInteger,primary_key=True)
+    load_id:Mapped[str]=mapped_column(ForeignKey("loads.load_id"),index=True)
+    appointment_id:Mapped[str]=mapped_column(ForeignKey("appointments.appointment_id"),index=True)
+    detected_at:Mapped[datetime]=mapped_column(DateTime(timezone=True),server_default=func.now(),index=True)
+    status:Mapped[str]=mapped_column(String(30),default="open")
+    classification:Mapped[str]=mapped_column(String(60),default="unauthorized_unexplained_route_deviation")
+    deviation_miles:Mapped[Decimal]=mapped_column(Numeric(8,2),default=0)
+    additional_minutes:Mapped[int]=mapped_column(Integer,default=0)
+    additional_cost_usd:Mapped[Decimal]=mapped_column(Numeric(12,2),default=0)
+    probable_reason:Mapped[str|None]=mapped_column(String(80),nullable=True)
+    reason_code:Mapped[str|None]=mapped_column(String(80),nullable=True)
+    reason_note:Mapped[str|None]=mapped_column(Text,nullable=True)
+    reason_reported_by:Mapped[str|None]=mapped_column(String(40),nullable=True)
+    reason_reported_at:Mapped[datetime|None]=mapped_column(DateTime(timezone=True),nullable=True)
+    approved_by:Mapped[str|None]=mapped_column(String(120),nullable=True)
+    approved_at:Mapped[datetime|None]=mapped_column(DateTime(timezone=True),nullable=True)
+
+class LogiRouteApprovalWorkflow(Base):
+    __tablename__="logiroute_approval_workflows"
+    approval_id:Mapped[int]=mapped_column(BigInteger,primary_key=True)
+    load_id:Mapped[str]=mapped_column(ForeignKey("loads.load_id"),index=True)
+    appointment_id:Mapped[str]=mapped_column(ForeignKey("appointments.appointment_id"),index=True)
+    deviation_event_id:Mapped[int|None]=mapped_column(ForeignKey("logiroute_deviation_events.event_id"),nullable=True,index=True)
+    status:Mapped[str]=mapped_column(String(30),default="pending",index=True)
+    required:Mapped[bool]=mapped_column(Boolean,default=False)
+    reason:Mapped[str]=mapped_column(Text)
+    requested_cost_impact_usd:Mapped[Decimal]=mapped_column(Numeric(12,2),default=0)
+    requested_at:Mapped[datetime]=mapped_column(DateTime(timezone=True),server_default=func.now(),index=True)
+    decided_by:Mapped[str|None]=mapped_column(String(120),nullable=True)
+    decided_at:Mapped[datetime|None]=mapped_column(DateTime(timezone=True),nullable=True)
+    decision_note:Mapped[str|None]=mapped_column(Text,nullable=True)
+
+class LogiRouteAuditEvent(Base):
+    __tablename__="logiroute_audit_events"
+    audit_id:Mapped[int]=mapped_column(BigInteger,primary_key=True)
+    load_id:Mapped[str]=mapped_column(ForeignKey("loads.load_id"),index=True)
+    appointment_id:Mapped[str]=mapped_column(ForeignKey("appointments.appointment_id"),index=True)
+    event_type:Mapped[str]=mapped_column(String(60),index=True)
+    detail:Mapped[dict|None]=mapped_column(JSONB)
+    created_at:Mapped[datetime]=mapped_column(DateTime(timezone=True),server_default=func.now(),index=True)

@@ -13,7 +13,7 @@ from .schemas import (CopilotRequest, DashboardSummary, DecisionRequest, WhatIfR
 from .services import summary, what_if
 from .live_demo import live_demo_loop
 from .recommendation_engine import ensure_recommendations_for_facility, ensure_recommendations_for_appointment
-from .logiroute_intelligence import router as logiroute_intelligence_router
+from .logiroute_intelligence import ensure_logiroute_enterprise_schema, router as logiroute_intelligence_router
 
 settings=get_settings()
 
@@ -59,6 +59,9 @@ def ensure_ttm_parity_schema():
         conn.execute(text("UPDATE appointments SET customer_name=COALESCE(customer_name,'Metro Retail'), appointment_type=COALESCE(appointment_type,'Inbound'), load_type=COALESCE(load_type,'Live Load'), priority=COALESCE(priority,3), pallet_count=CASE WHEN pallet_count=0 THEN 18 ELSE pallet_count END, sku_count=CASE WHEN sku_count=0 THEN 6 ELSE sku_count END, total_weight_lbs=CASE WHEN total_weight_lbs=0 THEN 18500 ELSE total_weight_lbs END, original_scheduled_time=COALESCE(original_scheduled_time,scheduled_time)"))
 
 ensure_ttm_parity_schema()
+
+with Session(engine) as db:
+    ensure_logiroute_enterprise_schema(db)
 
 app.add_middleware(CORSMiddleware,allow_origins=settings.origins,allow_credentials=True,allow_methods=["*"],allow_headers=["*"])
 @app.get("/health")
